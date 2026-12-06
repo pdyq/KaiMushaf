@@ -1,8 +1,6 @@
 # KaiMushaf
 
-<p align="center">
-  <img src="icons/icon-1024.png" width="128" height="128" alt="KaiMushaf logo">
-</p>
+<img src="icons/icon-1024.png" width="128" height="128" alt="KaiMushaf logo">
 
 A Mushaf-first Quran reader for KaiOS 3.1.
 
