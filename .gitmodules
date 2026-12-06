@@ -1,0 +1,3 @@
+[submodule "vendor/kaios-ui"]
+	path = vendor/kaios-ui
+	url = https://github.com/pdyq/pdyq-kaios-ui.git

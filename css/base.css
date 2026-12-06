@@ -1,0 +1,130 @@
+/* ==========================================================================
+   KaiMushaf — Fonts, Reader Tokens, and QVGA Shell
+   ========================================================================== */
+
+@font-face {
+  font-family: "UthmaniHafs";
+  src: url("../fonts/uthmani.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "IndoPakQuran";
+  src: url("../fonts/indopak.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SurahNames";
+  src: url("../fonts/surah-name.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Default: Uthmani & Uthmani w/ Tajweed */
+.mushaf-page-content,
+.list-ayah-arabic,
+.bismillah-line,
+.list-bismillah-text,
+.surah-banner-title,
+#header-surah {
+  font-family: "UthmaniHafs", serif;
+}
+
+/* Override: IndoPak & IndoPak w/ Tajweed */
+[data-script^="indopak"] .mushaf-page-content,
+[data-script^="indopak"] .list-ayah-arabic,
+[data-script^="indopak"] .bismillah-line,
+[data-script^="indopak"] .list-bismillah-text,
+[data-script^="indopak"] .surah-banner-title,
+[data-script^="indopak"] #header-surah {
+  font-family: "IndoPakQuran", serif;
+}
+
+/* Surah Calligraphy Ligatures ("surah001" - "surah114") */
+.surah-calligraphy,
+.surah-banner-title.surah-calligraphy,
+#header-surah.surah-calligraphy,
+#mushaf-header #header-surah.surah-calligraphy,
+[data-script^="indopak"] .surah-banner-title.surah-calligraphy,
+[data-script^="indopak"] #header-surah.surah-calligraphy,
+[data-script^="indopak"] #mushaf-header #header-surah.surah-calligraphy {
+  font-family: "SurahNames", var(--kai-font-arabic), serif !important;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
+  font-feature-settings: "liga" 1, "rlig" 1, "calt" 1, "dlig" 1;
+  display: inline-block;
+  transform: none;
+}
+
+/* Mushaf surah banner pill sizing */
+.surah-title-banner {
+  height: auto;
+  min-height: 28px;
+  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.surah-banner-title.surah-calligraphy {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+/* Top navbar surah glyph sizing */
+#mushaf-header #header-surah.surah-calligraphy {
+  font-size: 21px;
+  line-height: 1;
+  overflow: visible;
+}
+
+/* Reader-specific tokens */
+:root,
+[data-theme="light"] {
+  --kai-paper-text: #1f1d1a;
+  --kai-paper-muted: #323232;
+  --kai-font-arabic: "UthmaniHafs", serif;
+
+}
+
+[data-theme="dark"] {
+  --kai-paper-text: #f2f2f4;
+  --kai-paper-muted: #dcdce0;
+
+}
+
+[data-theme="paper"] {
+  --kai-paper-text: #231c10;
+  --kai-paper-muted: #362b19;
+}
+
+[data-script^="indopak"] {
+  --kai-font-arabic: "IndoPakQuran", "UthmaniHafs", serif;
+}
+
+#app {
+  width: 240px;
+  max-height: 320px;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}

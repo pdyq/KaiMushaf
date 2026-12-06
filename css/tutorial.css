@@ -1,0 +1,561 @@
+/* ==========================================================================
+   KaiMushaf — Native KaiOS 4-Page Visual Onboarding Guide (240x320)
+   ========================================================================== */
+
+.tutorial-view {
+  position: absolute;
+  top: var(--kai-header-height);
+  bottom: var(--kai-softkey-height);
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 10px 6px;
+  background-color: var(--kai-surface);
+  color: var(--kai-text);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tutorial-view[hidden] {
+  display: none;
+}
+
+.tut-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* --- Top Mini Hardware Demo Stage (~88px) --- */
+.tut-demo-stage {
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background-color: var(--kai-surface-subtle);
+  border: 1px solid var(--kai-border);
+  box-sizing: border-box;
+}
+
+/* Mini Screen Mockup */
+.tut-mini-screen {
+  flex: 1;
+  min-width: 0;
+  height: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 4px;
+  background-color: var(--kai-surface);
+  border: 1px solid var(--kai-border);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.tut-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 5px;
+  font-size: 8px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--kai-border);
+  color: var(--kai-text-muted);
+}
+
+.tut-mini-surah.surah-calligraphy {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--kai-text);
+  overflow: visible;
+}
+
+.tut-mini-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px 6px;
+}
+
+.tut-mini-line {
+  display: block;
+  width: 92%;
+  height: 5px;
+  border-radius: 2px;
+  background-color: var(--kai-border);
+}
+
+.tut-mini-line.is-w80 {
+  width: 78%;
+}
+
+.tut-mini-line.is-w65 {
+  width: 64%;
+}
+
+.tut-mini-line.is-active-ayah {
+  width: 88%;
+  background-color: var(--kai-accent-strong);
+  animation: tutAyahShift 2.8s ease-in-out infinite;
+}
+
+.tut-mini-softkeys {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+  font-size: 7.5px;
+  font-weight: 700;
+  border-top: 1px solid var(--kai-border);
+  color: var(--kai-text-muted);
+}
+
+.tut-mini-lsk.is-pulse-lsk,
+.tut-mini-rsk.is-pulse-rsk {
+  padding: 0 3px;
+  border-radius: 2px;
+  background-color: var(--kai-accent);
+  color: var(--kai-text-inverted);
+  animation: tutSoftPulse 2.4s ease-in-out infinite;
+}
+
+/* Page 1: Mini D-Pad */
+.tut-dpad {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--kai-surface);
+  border: 1.5px solid var(--kai-border);
+}
+
+.tut-dpad-arm {
+  position: absolute;
+  font-size: 8px;
+  line-height: 1;
+  color: var(--kai-text-muted);
+}
+
+.tut-dpad-arm.is-up {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tut-dpad-arm.is-down {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tut-dpad-arm.is-left {
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tut-dpad-arm.is-right {
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tut-dpad-arm.is-pulse-a {
+  color: var(--kai-accent-strong);
+  animation: tutKeyGlow 2.4s ease-in-out infinite;
+}
+
+.tut-dpad-arm.is-pulse-b {
+  color: var(--kai-accent-strong);
+  animation: tutKeyGlow 2.4s ease-in-out 1.2s infinite;
+}
+
+.tut-dpad-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+  background-color: var(--kai-surface-subtle);
+  border: 1px solid var(--kai-border);
+  color: var(--kai-text);
+}
+
+/* Page 2: Mini Numpad & Jump Preview */
+.tut-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.tut-pad-key {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  background-color: var(--kai-surface);
+  border: 1px solid var(--kai-border);
+  color: var(--kai-text);
+}
+
+.tut-pad-key.is-pulse-key {
+  background-color: var(--kai-accent);
+  border-color: var(--kai-accent);
+  color: var(--kai-text-inverted);
+  animation: tutSoftPulse 2.2s ease-in-out infinite;
+}
+
+.tut-mini-jump-input {
+  margin: 3px 4px 2px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  border: 1px solid var(--kai-accent-strong);
+  color: var(--kai-text);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.tut-mini-caret {
+  display: inline-block;
+  width: 1px;
+  height: 9px;
+  background-color: var(--kai-accent-strong);
+  animation: tutCaretBlink 1s steps(1) infinite;
+}
+
+.tut-mini-jump-row {
+  padding: 1px 5px;
+  font-size: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--kai-text-muted);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.tut-mini-jump-primary {
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.tut-mini-jump-sub {
+  margin-top: 1px;
+  font-size: 6.5px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.tut-mini-jump-row.is-selected {
+  font-weight: 700;
+  background-color: var(--kai-accent);
+  color: var(--kai-text-inverted);
+}
+
+.tut-mini-jump-row.is-selected .tut-mini-jump-sub {
+  color: var(--kai-text-inverted);
+  opacity: 0.8;
+}
+
+/* Page 3: * / # & 3x3 Bookmark Grid */
+.tut-dual-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tut-big-key {
+  width: 44px;
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background-color: var(--kai-surface);
+  border: 1px solid var(--kai-border);
+  border-bottom-width: 2px;
+}
+
+.tut-big-key-glyph {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tut-big-key-sub {
+  font-size: 7.5px;
+  font-weight: 600;
+  color: var(--kai-text-muted);
+}
+
+.tut-big-key.is-pulse-star {
+  border-color: var(--kai-accent-strong);
+  animation: tutSoftPulse 2.6s ease-in-out infinite;
+}
+
+.tut-big-key.is-pulse-hash {
+  border-color: var(--kai-accent-strong);
+  animation: tutSoftPulse 2.6s ease-in-out 1.3s infinite;
+}
+
+.tut-mini-grid {
+  flex: 1;
+  height: 74px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.tut-grid-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.05;
+  background-color: var(--kai-surface);
+  border: 1px solid var(--kai-border);
+  color: var(--kai-text-muted);
+}
+
+.tut-grid-cell em {
+  font-style: normal;
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+.tut-grid-cell.is-pinned {
+  background-color: var(--kai-accent);
+  border-color: var(--kai-accent);
+  color: var(--kai-text-inverted);
+  animation: tutSoftPulse 2.6s ease-in-out infinite;
+}
+
+/* Page 4: Mini Player + Range + Settings */
+.tut-mini-player-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 2px;
+}
+
+.tut-mini-disc {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--kai-accent-strong) 24%, #26292e 28%);
+  border: 1.5px solid var(--kai-border);
+}
+
+.tut-mini-player-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.tut-mini-player-title {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--kai-text);
+}
+
+.tut-mini-range-pill {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 7.5px;
+  font-weight: 700;
+  background-color: var(--kai-accent);
+  color: var(--kai-text-inverted);
+  animation: tutSoftPulse 2.4s ease-in-out infinite;
+}
+
+.tut-mini-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 2px 4px;
+}
+
+.tut-mini-progress {
+  height: 3px;
+  margin: 2px 6px 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--kai-surface-subtle);
+}
+
+.tut-mini-progress-fill {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--kai-accent);
+}
+
+.tut-mini-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 6px;
+  font-size: 6.5px;
+  font-weight: 600;
+  color: var(--kai-text-muted);
+}
+
+.tut-mini-chip {
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 7.5px;
+  font-weight: 700;
+  background-color: var(--kai-surface-subtle);
+  border: 1px solid var(--kai-border);
+  color: var(--kai-text-muted);
+}
+
+.tut-mini-chip.is-ok {
+  border-color: var(--kai-accent-strong);
+  color: var(--kai-accent-strong);
+}
+
+/* --- Card Text Copy --- */
+.tut-copy-block {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 2px;
+}
+
+.tut-card-title {
+  margin: 0 0 4px;
+  font-size: var(--kai-font-h1);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--kai-accent-strong);
+}
+
+.tut-card-body {
+  margin: 0;
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--kai-text);
+}
+
+/* Inline Keycaps inside Copy */
+.tut-key {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 3px;
+  font-family: var(--kai-font-ui);
+  font-size: var(--kai-font-tertiary);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--kai-text);
+  background-color: var(--kai-surface-subtle);
+  border: 1px solid var(--kai-border);
+  border-bottom-width: 1.5px;
+}
+
+.tut-key-ok {
+  border-radius: 999px;
+  padding: 0 5px;
+  color: var(--kai-accent-strong);
+  border-color: var(--kai-accent-strong);
+}
+
+/* Bottom Page Indicator Dots */
+.tut-page-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.tut-page-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--kai-border);
+}
+
+.tut-page-dot.is-active {
+  width: 14px;
+  background-color: var(--kai-accent-strong);
+}
+
+@keyframes tutSoftPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes tutKeyGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes tutCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tutAyahShift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}

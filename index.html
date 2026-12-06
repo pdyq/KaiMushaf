@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-script="uthmani" data-tajweed="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KaiMushaf</title>
+  <link rel="stylesheet" href="vendor/kaios-ui/kaios-ui.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/chrome.css" />
+  <link rel="stylesheet" href="css/reader.css" />
+  <link rel="stylesheet" href="css/views.css" />
+  <link rel="stylesheet" href="css/player.css" />
+  <link rel="stylesheet" href="css/tutorial.css" />
+</head>
+<body>
+  <div id="app" class="kai-app">
+    <header id="mushaf-header" class="kai-header" dir="ltr">
+      <div class="kai-header-title">
+        <span id="header-page">1.1</span>
+        <span id="header-surah" dir="rtl">الفاتحة</span>
+      </div>
+    </header>
+
+    <!-- Global KaiOS Top Toast Banner -->
+    <div id="kai-toast" class="kai-toast" role="status" aria-live="polite" dir="ltr" hidden></div>
+
+    <main id="mushaf-view" class="view" dir="rtl">
+      <div id="mushaf-page-content" class="mushaf-page-content"></div>
+    </main>
+
+    <section id="list-view" class="view" dir="ltr" hidden></section>
+
+<section id="player-view" class="view player-view" dir="ltr" hidden>
+      <div class="player-meta-block">
+        <div id="player-title" class="player-title">Al-Fatihah &bull; 1:1</div>
+        <div id="player-reciter-name" class="player-reciter-name">Mishary Rashid Alafasy</div>
+        <div id="player-range-pill" class="player-range-pill" hidden>Range 1:1 &rarr; 1:7</div>
+      </div>
+
+<div class="player-disc-stage">
+        <div id="player-disc" class="player-disc" aria-hidden="true">
+          <div class="player-disc-ring"></div>
+          <div class="player-disc-notch"></div>
+          <div class="player-disc-label">
+            <span id="player-disc-surah" class="player-disc-surah surah-calligraphy" dir="rtl">surah001</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-time-row">
+        <span id="player-time-elapsed" class="player-time-text">00:00</span>
+        <span id="player-time-duration" class="player-time-text">00:00</span>
+      </div>
+
+      <div class="player-controls-row">
+        <div id="player-range-hint" class="player-shortcut-group" aria-label="Range (*)">
+          <span class="player-shortcut-key" aria-hidden="true">*</span>
+          <div class="player-shortcut-box" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 5h10l-2.5-2.5" />
+              <path d="M14 11H4l2.5 2.5" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="btn-player-play" class="player-icon-btn" aria-label="Play">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.5l9 5.5-9 5.5V2.5z" />
+          </svg>
+        </div>
+
+        <div id="btn-player-pause" class="player-icon-btn" aria-label="Pause">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="0.8" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="0.8" />
+          </svg>
+        </div>
+
+        <div id="player-clear-hint" class="player-shortcut-group" aria-label="Clear (#)">
+          <span class="player-shortcut-key" aria-hidden="true">#</span>
+          <div class="player-shortcut-box" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 1.5v3.5" />
+              <rect x="3.5" y="5" width="9" height="2.6" rx="1" />
+              <path d="M4 7.6L3 13.8h10L12 7.6" />
+              <path d="M6.2 7.6L5.8 13.8" />
+              <path d="M8 7.6v6.2" />
+              <path d="M9.8 7.6l.4 6.2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="range-view" class="view range-view" dir="ltr" hidden>
+      <div class="kai-separator">Select Ayah Range</div>
+
+      <div class="range-list">
+        <div id="range-btn-start" class="kai-list-row range-row is-focused" role="button">
+          <div class="range-row-top">
+            <span class="range-row-label">Start</span>
+            <span class="range-row-right">
+              <span id="range-start-value" class="range-row-value">1:1</span>
+              <span class="range-row-chevron" aria-hidden="true">&rsaquo;</span>
+            </span>
+          </div>
+          <div id="range-start-surah" class="range-row-sub">Al-Fatihah &bull; Page 1</div>
+        </div>
+
+        <div id="range-btn-end" class="kai-list-row range-row" role="button">
+          <div class="range-row-top">
+            <span class="range-row-label">End</span>
+            <span class="range-row-right">
+              <span id="range-end-value" class="range-row-value">1:7</span>
+              <span class="range-row-chevron" aria-hidden="true">&rsaquo;</span>
+            </span>
+          </div>
+          <div id="range-end-surah" class="range-row-sub">Al-Fatihah &bull; Page 1</div>
+        </div>
+      </div>
+
+      <!-- Native KaiOS Option Menu Sheet -->
+      <div id="range-confirm-backdrop" class="range-sheet-backdrop kai-sheet-backdrop" hidden>
+        <div class="kai-sheet" role="dialog" aria-modal="true">
+          <div id="range-sheet-title" class="kai-sheet-title">1:1 &rarr; 1:7</div>
+          <div id="range-sheet-opt-once" class="kai-list-row range-sheet-option is-focused">
+            <div class="range-sheet-text">
+              <span class="range-sheet-primary">Play Once</span>
+              <span class="range-sheet-sub">Stop at end of range</span>
+            </div>
+            <span class="range-sheet-radio" aria-hidden="true"></span>
+          </div>
+          <div id="range-sheet-opt-repeat" class="kai-list-row range-sheet-option">
+            <div class="range-sheet-text">
+              <span class="range-sheet-primary">Repeat</span>
+              <span class="range-sheet-sub">Loop range continuously</span>
+            </div>
+            <span class="range-sheet-radio" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3x3 Bookmarks Grid View -->
+    <section id="bookmarks-view" class="view bookmarks-view" dir="ltr" hidden>
+      <div id="bookmarks-grid" class="bookmarks-grid" role="grid"></div>
+    </section>
+
+    <!-- Single-Header Quick Jump View (Option A) -->
+    <section id="jump-view" class="view jump-view" dir="ltr" hidden>
+      <div class="jump-dialog-card">
+        <div class="jump-card-top">
+          <div id="jump-number-display" class="jump-input-box"></div>
+          <div id="jump-step-subtitle" class="jump-input-hint" hidden></div>
+        </div>
+        <div id="jump-options-list" class="jump-options-list"></div>
+      </div>
+    </section>
+
+    <section id="settings-view" class="view settings-view" dir="ltr" hidden></section>
+
+    <section id="download-view" class="view download-view" dir="ltr" hidden></section>
+
+    <!-- Shared Native Confirmation Dialog -->
+    <div id="kai-dialog-backdrop" class="kai-dialog-backdrop" dir="ltr" hidden>
+      <div class="kai-dialog" role="dialog" aria-modal="true">
+        <div id="kai-dialog-title" class="kai-dialog-title"></div>
+        <div class="kai-dialog-body">
+          <div id="kai-dialog-primary" class="kai-dialog-primary"></div>
+          <div id="kai-dialog-secondary" class="kai-dialog-secondary"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="softkey-bar kai-softkey-bar" dir="ltr">
+      <div id="playback-navbar-progress" class="playback-navbar-progress" hidden>
+        <div id="playback-navbar-progress-fill" class="playback-navbar-progress-fill"></div>
+      </div>
+      <span id="softkey-left" class="kai-softkey-left">List</span>
+      <span id="softkey-center" class="kai-softkey-center">Play</span>
+      <span id="softkey-right" class="kai-softkey-right">Options</span>
+    </footer>
+  </div>
+
+  <!-- Keep your Mushaf data pack script here (populates window.MushafPacks): -->
+  <script src="js/packs/hafs-uthmani.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/accent-manager.js"></script>
+  <script src="js/pack-manager.js"></script>
+  <script src="js/mushaf-layout.js"></script>
+  <script src="js/tajweed.js"></script>
+  <script src="js/translation-manager.js"></script>
+  <script src="js/translation-store.js"></script>
+  <script src="js/audio-player.js"></script>
+  <script src="js/jump-controller.js"></script>
+  <script src="js/bookmark-controller.js"></script>
+  <script src="js/dialog-controller.js"></script>
+  <script src="js/settings-controller.js"></script>
+  <script src="js/tutorial-controller.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

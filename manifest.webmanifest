@@ -1,0 +1,41 @@
+{
+  "name": "KaiMushaf",
+  "short_name": "KaiMushaf",
+  "description": "Mushaf-first Quran reader for KaiOS 3.1",
+  "start_url": "/index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "theme_color": "#fbf9f4",
+  "background_color": "#fbf9f4",
+  "icons": [
+    {
+      "src": "/icons/icon-56.png",
+      "sizes": "56x56",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-112.png",
+      "sizes": "112x112",
+      "type": "image/png"
+    }
+  ],
+  "b2g_features": {
+    "origin": "kaimushaf",
+    "version": "1.0.0",
+    "developer": {
+      "name": "KaiMushaf",
+      "url": "https://github.com/pdyq/KaiMushaf"
+    },
+    "default_locale": "en",
+    "locales": {
+      "en": {
+        "name": "KaiMushaf",
+        "description": "Mushaf-first Quran reader for KaiOS 3.1"
+      },
+      "ar": {
+        "name": "KaiMushaf",
+        "description": "قارئ القرآن الكريم برواية حفص عن عاصم"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+/* ==========================================================================
+   KaiMushaf — App-specific Header Contents
+   ========================================================================== */
+
+#app[data-header-tone="paper"] .kai-header {
+  background: var(--kai-paper);
+}
+
+#header-page {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#mushaf-header #header-surah {
+  font-size: 21px;
+  line-height: 1;
+  overflow: visible;
+}
+
+#mushaf-header #header-page.is-invalid {
+  color: #d93025;
+}

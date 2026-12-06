@@ -1,0 +1,292 @@
+/* ==========================================================================
+   KaiMushaf — Mushaf Page View, Translation List View & Tajweed Rules
+   ========================================================================== */
+
+/* --- Thin Playback Progress Bar on Top of Bottom Navbar --- */
+.playback-navbar-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 3px;
+  background: var(--kai-border);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.playback-navbar-progress[hidden] {
+  display: none;
+}
+
+.playback-navbar-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--kai-accent);
+  transition: width 120ms linear;
+}
+
+.playback-navbar-progress-fill.is-buffering {
+  width: 100% !important;
+  opacity: 0.55;
+}
+
+/* --- Mushaf Reading View --- */
+#mushaf-view {
+  background: var(--kai-paper);
+  padding: 5px 5px;
+  justify-content: center;
+}
+
+#mushaf-view #mushaf-page-content,
+.mushaf-page-content,
+.mushaf-measure-box {
+  width: 230px;
+  margin: 0 auto;
+  color: var(--kai-paper-text);
+  font-family: var(--kai-font-arabic) !important;
+  font-weight: 400;
+  text-align: justify;
+  text-align-last: center;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+[data-script^="indopak"] #mushaf-view #mushaf-page-content,
+[data-script^="indopak"] .mushaf-page-content,
+[data-script^="indopak"] .mushaf-measure-box {
+  line-height: 1.62;
+}
+
+.surah-header-block {
+  margin: 2px 0 4px;
+  text-align: center;
+}
+
+.surah-title-banner {
+  display: inline-block;
+  padding: 1px 12px;
+  border: 1px solid var(--kai-accent-strong);
+  border-radius: 999px;
+  background: var(--kai-accent-tint);
+  color: var(--kai-paper-text);
+  font-family: var(--kai-font-arabic) !important;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.bismillah-line {
+  margin-top: 2px;
+  font-family: var(--kai-font-arabic) !important;
+  font-size: 15px;
+  text-align: center;
+  color: var(--kai-paper-muted);
+}
+
+.ayah-span {
+  border-radius: 4px;
+  padding: 0 1px;
+}
+
+.ayah-span.highlighted {
+  background: var(--kai-highlight-bg);
+  color: var(--kai-highlight-text);
+}
+
+.ayah-marker {
+  display: inline-block;
+  font-family: var(--kai-font-arabic) !important;
+  font-size: 0.92em;
+  color: var(--kai-accent-strong);
+  font-weight: 400;
+}
+
+.ayah-marker.three-digit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: baseline;
+}
+
+.ayah-marker.three-digit::after {
+  content: attr(data-num);
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-size: 0.52em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --- List (Translation) View --- */
+#list-view {
+  background: var(--kai-surface);
+  overflow-y: auto;
+  position: relative;
+}
+
+.list-surah-banner {
+  padding: 8px 12px;
+  background: var(--kai-surface-subtle);
+  border-bottom: 1px solid var(--kai-border);
+  text-align: center;
+}
+
+#list-view .list-bismillah-text {
+  margin-top: 0;
+  font-family: var(--kai-font-arabic) !important;
+  font-size: 18px;
+  color: var(--kai-text);
+}
+
+.list-ayah-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--kai-border);
+  background: var(--kai-surface);
+  position: relative;
+}
+
+.list-ayah-item.highlighted {
+  background: var(--kai-accent-tint);
+  box-shadow: inset 3px 0 0 var(--kai-accent);
+}
+
+.list-ayah-meta {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--kai-text-muted);
+  font-size: var(--kai-font-tertiary);
+  font-weight: 400;
+}
+
+.list-ayah-item.highlighted .list-ayah-meta {
+  color: var(--kai-accent-strong);
+  font-weight: 600;
+}
+
+#list-view .list-ayah-arabic {
+  font-family: var(--kai-font-arabic) !important;
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--kai-text);
+  margin-bottom: 6px;
+}
+
+[data-script^="indopak"] #list-view .list-ayah-arabic {
+  line-height: 1.75;
+}
+
+.list-ayah-translation {
+  font-size: var(--kai-font-primary);
+  line-height: 1.45;
+  color: var(--kai-text);
+}
+
+.list-ayah-translation.is-muted {
+  color: var(--kai-text-muted);
+}
+
+.list-translation-missing {
+  margin-top: 4px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kai-accent-strong);
+  font-size: var(--kai-font-secondary);
+  font-weight: 600;
+}
+
+.list-surah-footer {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  color: var(--kai-text-muted);
+  background: transparent;
+  border-top: 1px solid var(--kai-border);
+}
+
+/* --- Tajweed Rule Coloring (Active when data-tajweed="on") --- */
+[data-tajweed="on"] .tj-ghunnah {
+  color: var(--tj-ghunnah);
+}
+
+[data-tajweed="on"] .tj-idgham {
+  color: var(--tj-idgham);
+}
+
+[data-tajweed="on"] .tj-ikhfa {
+  color: var(--tj-ikhfa);
+}
+
+[data-tajweed="on"] .tj-iqlab {
+  color: var(--tj-iqlab);
+}
+
+[data-tajweed="on"] .tj-qalqalah {
+  color: var(--tj-qalqalah);
+}
+
+[data-tajweed="on"] .tj-madd-2 {
+  color: var(--tj-madd-2);
+}
+
+[data-tajweed="on"] .tj-madd-6 {
+  color: var(--tj-madd-6);
+}
+
+[data-tajweed="on"] .tj-silent {
+  color: var(--tj-silent);
+}
+
+/* === Standard Dar Al-Ma'rifah / Quran.com Tajweed Colors === */
+
+/* Light Theme (Default) */
+:root,
+[data-theme="light"] {
+  --tj-ghunnah: #15803d;   /* Green: Nasalization (2 counts) */
+  --tj-ikhfa: #0d9488;     /* Teal: Concealment (2 counts) */
+  --tj-idgham: #65a30d;    /* Olive Green: Merging w/ nasalization (2 counts) */
+  --tj-iqlab: #9333ea;     /* Purple: Conversion to Meem (2 counts) */
+  --tj-qalqalah: #0284c7;  /* Blue: Echoing bounce */
+  --tj-madd-6: #b91c1c;    /* Crimson Red: Necessary/Obligatory prolongation (4–6 counts) */
+  --tj-madd-2: #ea580c;    /* Orange: Permissible/Natural prolongation (2 counts) */
+  --tj-silent: #8a8f98;    /* Grey: Unpronounced / silent letter */
+}
+
+/* Paper Theme (Warm Parchment) */
+[data-theme="paper"] {
+  --tj-ghunnah: #146c32;
+  --tj-ikhfa: #0b7a70;
+  --tj-idgham: #52820a;
+  --tj-iqlab: #7e22ce;
+  --tj-qalqalah: #0369a1;
+  --tj-madd-6: #a31616;
+  --tj-madd-2: #c2410c;
+  --tj-silent: #7d7668;
+}
+
+/* Dark Theme (High-Contrast Charcoal) */
+[data-theme="dark"] {
+  --tj-ghunnah: #4ade80;
+  --tj-ikhfa: #2dd4bf;
+  --tj-idgham: #a3e635;
+  --tj-iqlab: #c084fc;
+  --tj-qalqalah: #38bdf8;
+  --tj-madd-6: #f87171;
+  --tj-madd-2: #fb923c;
+  --tj-silent: #7c8492;
+}
+
+.tj-ghunnah  { color: var(--tj-ghunnah); }
+.tj-ikhfa    { color: var(--tj-ikhfa); }
+.tj-idgham   { color: var(--tj-idgham); }
+.tj-iqlab    { color: var(--tj-iqlab); }
+.tj-qalqalah { color: var(--tj-qalqalah); }
+.tj-madd-6   { color: var(--tj-madd-6); }
+.tj-madd-2   { color: var(--tj-madd-2); }
+.tj-silent   { color: var(--tj-silent); }

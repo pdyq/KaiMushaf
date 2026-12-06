@@ -1,0 +1,240 @@
+/* ==========================================================================
+   KaiMushaf — Options View, Download View & Tajweed Guide
+   ========================================================================== */
+
+#settings-view {
+  position: relative;
+  background: var(--kai-surface);
+}
+
+#settings-view:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.settings-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+#settings-view .kai-list-row {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 52px;
+  padding: 8px 10px;
+  gap: 8px;
+  align-items: center;
+}
+
+#settings-view .kai-list-row-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: visible;
+}
+
+#settings-view .kai-list-row-primary {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  line-height: 1.24;
+}
+
+#settings-view .kai-list-row-secondary {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  line-height: 1.3;
+}
+
+#settings-view .kai-row-badge {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+#download-view {
+  background: var(--kai-surface);
+  padding: 16px;
+  justify-content: center;
+}
+
+#download-view:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.download-dialog-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-title {
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  color: var(--kai-text);
+  text-align: center;
+}
+
+.download-subtitle {
+  margin-top: 3px;
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  color: var(--kai-text-muted);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.download-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: var(--kai-font-secondary);
+}
+
+.download-status {
+  color: var(--kai-text-muted);
+  font-weight: 400;
+}
+
+.download-status.is-error {
+  color: var(--kai-danger);
+  font-weight: 600;
+}
+
+.download-percent {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kai-accent-strong);
+  font-size: var(--kai-font-secondary);
+  font-weight: 600;
+}
+
+.download-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 0;
+  background: var(--kai-surface-subtle);
+  overflow: hidden;
+}
+
+.download-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 0;
+  background: var(--kai-accent);
+  transition: width 150ms ease-out;
+}
+
+.download-progress-fill.is-error {
+  background: var(--kai-danger);
+}
+
+.tj-guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--kai-border);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.tj-guide-item.is-focused {
+  background: var(--kai-accent);
+  color: var(--kai-text-inverted);
+}
+
+.tj-guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tj-guide-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tj-guide-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+
+.tj-guide-title {
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--kai-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tj-guide-item.is-focused .tj-guide-title {
+  color: var(--kai-text-inverted);
+}
+
+.tj-guide-item.is-focused .kai-row-badge {
+  color: var(--kai-text-inverted);
+}
+
+.tj-guide-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 34px;
+  margin: 4px -10px;
+  padding: 4px 10px;
+  border-radius: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+  background: var(--kai-paper);
+  color: var(--kai-paper-text);
+  box-sizing: border-box;
+}
+
+.tj-guide-desc {
+  font-size: var(--kai-font-secondary);
+  line-height: 1.32;
+  color: var(--kai-text-muted);
+}
+
+.tj-guide-item.is-focused .tj-guide-desc {
+  color: var(--kai-text-inverted);
+  opacity: 0.85;
+}

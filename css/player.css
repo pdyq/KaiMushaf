@@ -1,0 +1,710 @@
+/* === KaiOS Native Audio Player & Range Setup === */
+.player-view,
+.range-view {
+  --kai-player-accent: var(--kai-accent, #6f00ff);
+  --kai-player-accent-text: var(--kai-text-inverted, #ffffff);
+  --kai-player-surface: var(--kai-surface-subtle, rgba(128, 128, 128, 0.12));
+  --kai-player-border: var(--kai-border, rgba(128, 128, 128, 0.28));
+  --kai-disc-outer: #26292e;
+  --kai-disc-inner: #181a1e;
+}
+
+[data-theme="dark"] .player-view,
+[data-theme="dark"] .range-view {
+  --kai-disc-outer: #2c3038;
+  --kai-disc-inner: #14161a;
+}
+
+[data-theme="paper"] .player-view,
+[data-theme="paper"] .range-view {
+  --kai-disc-outer: #3a3228;
+  --kai-disc-inner: #241f18;
+}
+
+.player-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 5px 14px 5px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+}
+
+.player-view[hidden],
+.range-view[hidden] {
+  display: none;
+}
+
+/* 1. Centered Surah/Ayah Title, Reciter & Ayah Range Status Pill */
+.player-meta-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.player-title {
+  width: 100%;
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--kai-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-reciter-name {
+  width: 100%;
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--kai-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-range-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  color: var(--kai-accent-strong);
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.player-range-pill[hidden] {
+  display: none !important;
+}
+
+/* 2. Flat KaiOS Vinyl Disc with Surah Calligraphy Center Label (98px) */
+@keyframes playerDiscSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.player-disc-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.player-disc {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: var(--kai-disc-outer);
+  border: 2px solid var(--kai-player-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: playerDiscSpin 10s linear infinite;
+  animation-play-state: paused;
+  transition: width 0.18s ease, height 0.18s ease;
+}
+
+.player-disc.is-playing {
+  width: 120px;
+  height: 120px;
+  animation-play-state: running;
+  border-color: var(--kai-player-accent);
+}
+
+.player-disc-ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--kai-disc-inner);
+  pointer-events: none;
+}
+
+.player-disc-notch {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 2.5px;
+  height: 7px;
+  margin-left: -1.25px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.player-disc-label {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--kai-player-accent);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.player-disc-surah {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+  color: var(--kai-player-accent-text);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* 3. Native Horizontal Progress Track, Thumb & Timestamps */
+@keyframes playerBufferPulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.player-time-row {
+  margin-top: 4px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--kai-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Flat KaiOS Range (*), Play, Pause & Clear (#) Controls */
+.player-controls-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+
+.player-shortcut-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: opacity 0.15s ease;
+}
+
+.player-shortcut-group.is-disabled {
+  opacity: 0.35;
+}
+
+.player-shortcut-key {
+  font-size: var(--kai-font-tertiary);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--kai-text-muted, #7a7585);
+}
+
+.player-shortcut-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  color: var(--kai-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.player-shortcut-group.is-range-active .player-shortcut-box {
+  color: var(--kai-player-accent);
+}
+
+.player-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  color: var(--kai-text-muted);
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.player-icon-btn.is-active {
+  background: transparent;
+  color: var(--kai-player-accent);
+  opacity: 1;
+}
+
+/* === Native KaiOS Range, Sheets, Quick Jump, Settings & List Polish === */
+.range-view,
+#jump-view,
+#settings-view {
+  --kai-player-bg: var(--kai-surface, #ffffff);
+  --kai-player-text: var(--kai-text, #141218);
+  --kai-player-text-sub: var(--kai-text-muted, #595366);
+  --kai-player-accent: var(--kai-accent, #6f00ff);
+  --kai-player-accent-text: var(--kai-text-inverted, #ffffff);
+  --kai-player-surface: var(--kai-surface-subtle, rgba(128, 128, 128, 0.12));
+  --kai-player-border: var(--kai-border, rgba(128, 128, 128, 0.28));
+}
+
+/* === Native KaiOS Range Setup View === */
+.range-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  background: var(--kai-player-bg);
+  color: var(--kai-player-text);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.range-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.range-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 10px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--kai-player-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--kai-player-text);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.range-row.is-focused {
+  background: var(--kai-player-accent);
+  color: var(--kai-player-accent-text);
+}
+
+.range-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.range-row-label {
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.range-row-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.range-row-value {
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.range-row-chevron {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.range-row.is-focused .range-row-chevron {
+  opacity: 1;
+}
+
+.range-row-sub {
+  font-size: var(--kai-font-secondary);
+  line-height: 1.25;
+  color: var(--kai-player-text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.range-row.is-focused .range-row-sub {
+  color: var(--kai-player-accent-text);
+  opacity: 0.85;
+}
+
+.range-sheet-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 10px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--kai-player-border);
+  border-radius: 0;
+  color: var(--kai-player-text);
+  box-sizing: border-box;
+}
+
+.range-sheet-option:last-child {
+  border-bottom: none;
+}
+
+.range-sheet-option.is-focused {
+  background: var(--kai-player-accent);
+  color: var(--kai-player-accent-text);
+}
+
+.range-sheet-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.range-sheet-primary {
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.range-sheet-sub {
+  font-size: var(--kai-font-secondary);
+  line-height: 1.2;
+  color: var(--kai-player-text-sub);
+}
+
+.range-sheet-option.is-focused .range-sheet-sub {
+  color: var(--kai-player-accent-text);
+  opacity: 0.85;
+}
+
+.range-sheet-radio {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--kai-player-text-sub);
+  box-sizing: border-box;
+}
+
+.range-sheet-option.is-focused .range-sheet-radio {
+  border-color: var(--kai-player-accent-text);
+}
+
+.range-sheet-option.is-focused .range-sheet-radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--kai-player-accent-text);
+}
+
+/* === Single-Header Native KaiOS Quick Jump (Option A) === */
+@keyframes kaiCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kaiInputShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+#jump-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  background: var(--kai-player-bg);
+  color: var(--kai-player-text);
+  overflow: hidden;
+}
+
+#jump-view[hidden] {
+  display: none !important;
+}
+
+#jump-view .jump-dialog-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#jump-view .jump-card-top {
+  flex-shrink: 0;
+  padding: 10px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--kai-player-border);
+  background: var(--kai-player-bg);
+  text-align: left;
+}
+
+#jump-view #jump-number-display {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  margin: 0;
+  border: 2px solid var(--kai-player-accent);
+  border-radius: 2px;
+  background: var(--kai-player-bg);
+  color: var(--kai-player-text);
+  font-size: var(--kai-font-primary);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  box-sizing: border-box;
+}
+
+#jump-view #jump-number-display.is-invalid {
+  border-color: #d93025;
+  animation: kaiInputShake 0.24s ease-in-out;
+}
+
+#jump-view #jump-number-display::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 16px;
+  margin-left: 2px;
+  background: var(--kai-player-accent);
+  animation: kaiCursorBlink 1s steps(1, end) infinite;
+}
+
+#jump-view #jump-number-display.is-invalid::after {
+  background: #d93025;
+}
+
+#jump-view #jump-step-subtitle {
+  margin: 5px 0 0;
+  font-size: var(--kai-font-secondary);
+  line-height: 1.25;
+  color: var(--kai-player-text-sub);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#jump-view #jump-step-subtitle[hidden] {
+  display: none !important;
+}
+
+#jump-view #jump-options-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+#jump-view #jump-options-list > * {
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 10px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--kai-player-border);
+  border-radius: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+#jump-view #jump-options-list > *.is-focused,
+#jump-view #jump-options-list > *.selected,
+#jump-view #jump-options-list > *.active {
+  background: var(--kai-player-accent);
+  color: var(--kai-player-accent-text);
+}
+
+/* === List View Hairline Rhythm & Breathing Room === */
+#list-view .list-ayah-item {
+  padding: 10px 10px 11px;
+  border-bottom: 1px solid var(--kai-border, rgba(128, 128, 128, 0.22));
+  scroll-margin-top: 28px;
+  scroll-margin-bottom: 28px;
+}
+
+/* === Translation-Only List Mode Typography === */
+#list-view .list-ayah-item.is-translation-only .list-ayah-translation {
+  margin-top: 3px;
+  font-size: var(--kai-font-primary);
+  line-height: 1.42;
+}
+
+/* === 3x3 Bookmarks Grid View === */
+.bookmarks-view {
+  --kai-player-bg: var(--kai-surface, #ffffff);
+  --kai-player-text: var(--kai-text, #141218);
+  --kai-player-text-sub: var(--kai-text-muted, #595366);
+  --kai-player-accent: var(--kai-accent, #6f00ff);
+  --kai-player-accent-text: var(--kai-text-inverted, #ffffff);
+  --kai-player-surface: var(--kai-surface-subtle, rgba(128, 128, 128, 0.12));
+  --kai-player-border: var(--kai-border, rgba(128, 128, 128, 0.28));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--kai-player-bg);
+  color: var(--kai-player-text);
+  overflow: hidden;
+}
+
+.bookmarks-view[hidden] {
+  display: none !important;
+}
+
+.bookmarks-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.bookmark-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 3px;
+  border: 1px solid var(--kai-player-border);
+  background: var(--kai-player-surface);
+  color: var(--kai-player-text);
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bookmark-cell.is-empty {
+  background: var(--kai-player-bg);
+}
+
+.bookmark-cell.is-focused {
+  background: var(--kai-player-accent);
+  border-color: var(--kai-player-accent);
+  color: var(--kai-player-accent-text);
+}
+
+.bookmark-cell-surah {
+  width: 100%;
+  font-size: var(--kai-font-tertiary);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookmark-cell-ref {
+  margin-top: 3px;
+  font-size: var(--kai-font-primary);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.bookmark-cell-slot {
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  color: var(--kai-player-text-sub);
+}
+
+.bookmark-cell.is-focused .bookmark-cell-slot {
+  color: var(--kai-player-accent-text);
+  opacity: 0.85;
+}
