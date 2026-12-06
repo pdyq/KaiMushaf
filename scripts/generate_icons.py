@@ -9,10 +9,8 @@ rasterizes via CairoSVG, and exports transparent-background PNGs at
 from io import BytesIO
 from pathlib import Path
 
-import cairosvg
-from PIL import Image
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
+MASTER_SVG_FILENAME = "logo.svg"
 
 # ---------------------------------------------------------------------------
 # Master Canvas & Export Targets
@@ -21,6 +19,7 @@ MASTER_SIZE: int = 1024
 EXPORT_TARGETS: dict[str, int] = {
     "icon-56.png": 56,
     "icon-112.png": 112,
+    "icon-1024.png": 1024,
 }
 
 # ---------------------------------------------------------------------------
@@ -206,9 +205,14 @@ def build_master_svg() -> str:
 
 
 def generate_icons(output_dir: Path = ROOT_DIR / "icons") -> None:
-    """Rasterize the 1024x1024 master SVG and export downscaled transparent PNGs."""
+    """Save the 1024x1024 master SVG and export the launcher/social PNGs."""
+    import cairosvg
+    from PIL import Image
+
     output_dir.mkdir(parents=True, exist_ok=True)
-    svg_bytes = build_master_svg().encode("utf-8")
+    svg_text = build_master_svg()
+    (output_dir / MASTER_SVG_FILENAME).write_text(svg_text, encoding="utf-8")
+    svg_bytes = svg_text.encode("utf-8")
 
     master_png_bytes = cairosvg.svg2png(
         bytestring=svg_bytes,

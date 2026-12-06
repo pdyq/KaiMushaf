@@ -16,7 +16,7 @@ python3 scripts/build_hafs_pack.py
 
 ## `generate_icons.py`
 
-Regenerates `icons/icon-56.png` and `icons/icon-112.png` from the flat SVG source in the script.
+Regenerates `icons/logo.svg`, `icons/icon-56.png`, `icons/icon-112.png`, and `icons/icon-1024.png` from the flat SVG source in the script. The 1024 px SVG/PNG are intended for the README logo and the GitHub social preview.
 
 ```sh
 python3 scripts/generate_icons.py
