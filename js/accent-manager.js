@@ -5,15 +5,15 @@
   const THEME_STORAGE_KEY = "kaimushaf.theme";
 
   const ACCENT_OPTIONS = Object.freeze([
-    { id: "red", label: "Red", swatchLight: "#c62828", swatchDark: "#c62828", swatchPaper: "#c62828" },
-    { id: "orange", label: "Orange", swatchLight: "#e65100", swatchDark: "#d84315", swatchPaper: "#e65100" },
-    { id: "yellow", label: "Yellow", swatchLight: "#d97706", swatchDark: "#b45309", swatchPaper: "#d97706" },
-    { id: "green", label: "Green", swatchLight: "#0b8043", swatchDark: "#15803d", swatchPaper: "#0b8043" },
-    { id: "aqua", label: "Aqua", swatchLight: "#00796b", swatchDark: "#00796b", swatchPaper: "#00796b" },
-    { id: "blue", label: "Blue", swatchLight: "#0066cc", swatchDark: "#005bb5", swatchPaper: "#0066cc" },
-    { id: "purple", label: "Purple", swatchLight: "#6219d6", swatchDark: "#6d28d9", swatchPaper: "#6219d6" },
-    { id: "pink", label: "Pink", swatchLight: "#ad1457", swatchDark: "#ad1457", swatchPaper: "#ad1457" },
-    { id: "monochrome", label: "Black", swatchLight: "#323232", swatchDark: "#f2f2f4", swatchPaper: "#2c241b" }
+    { id: "red", label: "Red" },
+    { id: "orange", label: "Orange" },
+    { id: "yellow", label: "Yellow" },
+    { id: "green", label: "Green" },
+    { id: "aqua", label: "Aqua" },
+    { id: "blue", label: "Blue" },
+    { id: "purple", label: "Purple" },
+    { id: "pink", label: "Pink" },
+    { id: "monochrome", label: "Black" }
   ]);
 
   const AccentManager = {
@@ -44,17 +44,6 @@
       return "Black";
     },
 
-    getSwatchColor(id, theme = this.getCurrentTheme()) {
-      const resolvedTheme = theme || this.getCurrentTheme();
-      const match = ACCENT_OPTIONS.find((opt) => opt.id === id);
-      if (!match) {
-        return resolvedTheme === "dark" ? "#b794f6" : "#6219d6";
-      }
-      if (resolvedTheme === "dark") return match.swatchDark;
-      if (resolvedTheme === "paper") return match.swatchPaper;
-      return match.swatchLight;
-    },
-
     getAccentLabel(id, theme = this.getCurrentTheme()) {
       const resolvedTheme = theme || this.getCurrentTheme();
       if (id === "monochrome") {
@@ -69,8 +58,7 @@
       return ACCENT_OPTIONS.map((opt) => ({
         id: opt.id,
         label:
-          opt.id === "monochrome" ? this.getMonochromeLabel(resolvedTheme) : opt.label,
-        swatchColor: this.getSwatchColor(opt.id, resolvedTheme)
+          opt.id === "monochrome" ? this.getMonochromeLabel(resolvedTheme) : opt.label
       }));
     },
 

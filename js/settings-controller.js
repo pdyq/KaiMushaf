@@ -588,7 +588,7 @@
       ) {
         return global.AccentManager.getOptions(currentTheme);
       }
-      return [{ id: "purple", label: "Purple", swatchColor: "#6219d6" }];
+      return [{ id: "purple", label: "Purple" }];
     }
 
     getAccentLabel(accentId = this.activeAccentId) {
@@ -2170,16 +2170,11 @@
           row.classList.add("is-focused");
         }
 
-        if (rowData.swatchColor || rowData.swatchId) {
+        if (rowData.swatchId) {
           const swatchEl = document.createElement("span");
           swatchEl.className = "kai-accent-swatch";
           swatchEl.setAttribute("aria-hidden", "true");
-          if (rowData.swatchId) {
-            swatchEl.setAttribute("data-swatch", rowData.swatchId);
-          }
-          if (rowData.swatchColor) {
-            swatchEl.style.backgroundColor = rowData.swatchColor;
-          }
+          swatchEl.setAttribute("data-swatch", rowData.swatchId);
           row.appendChild(swatchEl);
         }
 
@@ -2443,7 +2438,6 @@
           const rows = options.map((opt) => ({
             primary: opt.label,
             swatchId: opt.id,
-            swatchColor: opt.swatchColor,
             checked: opt.id === this.activeAccentId
           }));
           this.renderKaiListRows(rows, this.accentSelectedIndex);
