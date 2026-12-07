@@ -16,10 +16,12 @@ python3 scripts/build_hafs_pack.py
 
 ## `generate_icons.py`
 
-Regenerates `icons/icon-56.png` and `icons/icon-112.png` from `icons/logo.png`. The PNG logo is the master source; no SVG is used.
+Renders `icons/Qaaf.svg` (1024×1024, transparent background) into `icons/icon-56.png`, `icons/icon-112.png`, and `icons/icon-1024.png`.
 
 ```sh
 python3 scripts/generate_icons.py
 ```
 
-Requires `Pillow`.
+- `icon-56.png` and `icon-112.png` are the launcher icons listed in `manifest.webmanifest`; only these are bundled in the app ZIP.
+- `icon-1024.png` is the README/release fallback and is excluded by `local/build.sh`.
+- Requires `Pillow` and `CairoSVG`. On macOS the script re-execs itself with Homebrew's `/opt/homebrew/lib` on `DYLD_FALLBACK_LIBRARY_PATH` when `libcairo` is not found.

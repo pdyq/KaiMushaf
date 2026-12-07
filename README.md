@@ -1,6 +1,6 @@
 # Qaaf
 
-<img src="icons/logo.png" width="128" height="128" alt="Qaaf logo">
+<img src="icons/Qaaf.svg" width="128" height="128" alt="Qaaf logo">
 
 A Mushaf-first Quran reader for KaiOS 3.1.
 

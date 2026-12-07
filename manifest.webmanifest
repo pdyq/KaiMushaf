@@ -21,7 +21,7 @@
   ],
   "b2g_features": {
     "origin": "qaaf",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "developer": {
       "name": "Qaaf",
       "url": "https://github.com/pdyq/Qaaf"
