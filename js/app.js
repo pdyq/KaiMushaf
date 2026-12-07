@@ -2343,7 +2343,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     try {
       const app = new QaafApp();
-      global.kaiMushafApp = app;
+      global.qaafApp = app;
       app.init().catch((err) => {
         console.error("[Qaaf] init() error:", err);
       });
