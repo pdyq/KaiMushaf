@@ -91,7 +91,7 @@
     );
   }
 
-  class KaiMushafApp {
+  class QaafApp {
     constructor() {
       this.VIEWS = VIEWS;
       this.currentView = VIEWS.MUSHAF;
@@ -2155,7 +2155,7 @@
     }
 
     translationPromptStorageKey(editionId) {
-      return `kaimushaf_translation_prompt_dismissed_${String(editionId)}`;
+      return `qaaf_translation_prompt_dismissed_${String(editionId)}`;
     }
 
     isTranslationPromptDismissed(editionId) {
@@ -2342,13 +2342,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     try {
-      const app = new KaiMushafApp();
+      const app = new QaafApp();
       global.kaiMushafApp = app;
       app.init().catch((err) => {
-        console.error("[KaiMushaf] init() error:", err);
+        console.error("[Qaaf] init() error:", err);
       });
     } catch (err) {
-      console.error("[KaiMushaf] Launch failed:", err);
+      console.error("[Qaaf] Launch failed:", err);
     }
   });
 })(window);

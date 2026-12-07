@@ -2,8 +2,8 @@
   "use strict";
 
   const QURAN_API_CDN_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1";
-  const ACTIVE_TRANSLATION_STORAGE_KEY = "kaimushaf_active_translation_v2";
-  const TRANSLATION_CATALOG_STORAGE_KEY = "kaimushaf_translation_catalog_v2";
+  const ACTIVE_TRANSLATION_STORAGE_KEY = "qaaf_active_translation_v2";
+  const TRANSLATION_CATALOG_STORAGE_KEY = "qaaf_translation_catalog_v2";
   const CATALOG_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
   const DEFAULT_EDITION_ID = "eng-mustafakhattaba";

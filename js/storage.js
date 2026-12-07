@@ -1,9 +1,9 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "kaimushaf_reader_state_v1";
-  const LAYOUT_CACHE_KEY = "kaimushaf_layout_cache_v1";
-  const BOOKMARKS_KEY = "kaimushaf_bookmarks_v1";
+  const STORAGE_KEY = "qaaf_reader_state_v1";
+  const LAYOUT_CACHE_KEY = "qaaf_layout_cache_v1";
+  const BOOKMARKS_KEY = "qaaf_bookmarks_v1";
   const LAYOUT_CACHE_VERSION = 4;
 
   const DEFAULT_STATE = Object.freeze({

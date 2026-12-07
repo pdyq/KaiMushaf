@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY_COMPLETED = "kaimushaf.tutorial.completed.v1";
+  const STORAGE_KEY_COMPLETED = "qaaf.tutorial.completed.v1";
   const TOTAL_PAGES = 4;
 
   const GUIDE_PAGES = Object.freeze([

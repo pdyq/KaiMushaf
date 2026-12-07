@@ -4,15 +4,15 @@
   const QURANCOM_API_BASE = "https://api.quran.com/api/v4";
 
   const STORAGE_KEYS = Object.freeze({
-    RECITER: "kaimushaf.audio.qurancom.reciter.v1",
-    RECITER_CATALOG: "kaimushaf.audio.qurancom.catalog.v1",
-    PLAYER_MODE: "kaimushaf.audio.playerMode",
-    AUTO_CACHE: "kaimushaf.audio.autoCache",
-    TIMING_CACHE_PREFIX: "kaimushaf.audio.qurancom.timings.v1."
+    RECITER: "qaaf.audio.qurancom.reciter.v1",
+    RECITER_CATALOG: "qaaf.audio.qurancom.catalog.v1",
+    PLAYER_MODE: "qaaf.audio.playerMode",
+    AUTO_CACHE: "qaaf.audio.autoCache",
+    TIMING_CACHE_PREFIX: "qaaf.audio.qurancom.timings.v1."
   });
 
-  const DB_NAME = "KaiMushafQuranComAudioDB";
-  const LEGACY_DB_NAME = "KaiMushafMp3QuranAudioDB";
+  const DB_NAME = "QaafQuranComAudioDB";
+  const LEGACY_DB_NAME = "QaafMp3QuranAudioDB";
   const DB_VERSION = 1;
   const STORE_NAME = "surahAudio";
   const MAX_CACHE_BYTES = 100 * 1024 * 1024;
@@ -1095,7 +1095,7 @@
     // --- Settings & Quran.com Chapter Reciter Catalog ---
 
     cleanupLegacyMp3QuranStorage() {
-      const marker = "kaimushaf.audio.qurancom.migrated.v1";
+      const marker = "qaaf.audio.qurancom.migrated.v1";
       try {
         if (global.localStorage && global.localStorage.getItem(marker) === "1") {
           return;
@@ -1111,9 +1111,9 @@
             const key = global.localStorage.key(i);
             if (
               key &&
-              (key === "kaimushaf.audio.mp3quran.reciter.v1" ||
-                key === "kaimushaf.audio.mp3quran.catalog.v3" ||
-                key.startsWith("kaimushaf.audio.mp3quran.timings.v1."))
+              (key === "qaaf.audio.mp3quran.reciter.v1" ||
+                key === "qaaf.audio.mp3quran.catalog.v3" ||
+                key.startsWith("qaaf.audio.mp3quran.timings.v1."))
             ) {
               keys.push(key);
             }

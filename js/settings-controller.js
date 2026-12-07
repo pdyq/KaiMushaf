@@ -10,10 +10,10 @@
   const THEME_VIEW = "theme settings";
   const ACCENT_VIEW = "accent settings";
 
-  const MUSHAF_SCRIPT_STORAGE_KEY = "kaimushaf.mushafScript";
-  const LIST_DISPLAY_MODE_STORAGE_KEY = "kaimushaf.listDisplayMode";
-  const THEME_STORAGE_KEY = "kaimushaf.theme";
-  const WAKE_LOCK_STORAGE_KEY = "kaimushaf.wakeLock";
+  const MUSHAF_SCRIPT_STORAGE_KEY = "qaaf.mushafScript";
+  const LIST_DISPLAY_MODE_STORAGE_KEY = "qaaf.listDisplayMode";
+  const THEME_STORAGE_KEY = "qaaf.theme";
+  const WAKE_LOCK_STORAGE_KEY = "qaaf.wakeLock";
 
   const SETTINGS_TAB_ORDER = Object.freeze(["global", "list", "player"]);
 

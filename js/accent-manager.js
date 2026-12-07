@@ -1,8 +1,8 @@
 (function (global) {
   "use strict";
 
-  const ACCENT_STORAGE_KEY = "kaimushaf_accent_v1";
-  const THEME_STORAGE_KEY = "kaimushaf.theme";
+  const ACCENT_STORAGE_KEY = "qaaf_accent_v1";
+  const THEME_STORAGE_KEY = "qaaf.theme";
 
   const ACCENT_OPTIONS = Object.freeze([
     { id: "red", label: "Red" },

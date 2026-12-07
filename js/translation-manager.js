@@ -2,10 +2,10 @@
   "use strict";
 
   const CDN_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1";
-  const DB_NAME = "KaiMushafAssets";
+  const DB_NAME = "QaafAssets";
   const DB_VERSION = 1;
   const STORE_EDITIONS = "editions";
-  const LS_FALLBACK_PREFIX = "kaimushaf_full_edition_v1_";
+  const LS_FALLBACK_PREFIX = "qaaf_full_edition_v1_";
   const ESTIMATED_EDITION_BYTES = 920000;
   const CHAPTER_CACHE_LIMIT = 3;
 

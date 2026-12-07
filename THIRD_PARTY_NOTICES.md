@@ -1,6 +1,6 @@
 # Third-party notices
 
-KaiMushaf is an independent reader UI. The MIT license in `LICENSE` applies to the app source only. The following materials remain subject to their own terms and licenses.
+Qaaf is an independent reader UI. The MIT license in `LICENSE` applies to the app source only. The following materials remain subject to their own terms and licenses.
 
 ## Quran text and metadata
 
@@ -26,7 +26,7 @@ KaiMushaf is an independent reader UI. The MIT license in `LICENSE` applies to t
 - `fonts/indopak.woff2` — IndoPak Quranic font.
 - `fonts/surah-name.woff2` — Surah name calligraphy font.
 
-The bundled fonts are not relicensed by KaiMushaf's MIT license. Verify the source and redistribution terms of each font before redistributing a modified package.
+The bundled fonts are not relicensed by Qaaf's MIT license. Verify the source and redistribution terms of each font before redistributing a modified package.
 
 ## UI kit
 

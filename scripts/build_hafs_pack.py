@@ -52,7 +52,7 @@ SURAH_SHORT_NAMES = [
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "KaiMushaf-PackBuilder/1.0"}
+        headers={"User-Agent": "Qaaf-PackBuilder/1.0"}
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))

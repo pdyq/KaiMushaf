@@ -1,12 +1,12 @@
-# KaiMushaf
+# Qaaf
 
-<img src="icons/icon-1024.png" width="128" height="128" alt="KaiMushaf logo">
+<img src="icons/logo.png" width="128" height="128" alt="Qaaf logo">
 
 A Mushaf-first Quran reader for KaiOS 3.1.
 
-> **Ethical disclosure:** KaiMushaf is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
+> **Ethical disclosure:** Qaaf is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
 
-KaiMushaf is a 240×320 vanilla JavaScript app built around three views: the 604-page Mushaf, a per-surah ayah/translation list, and an ayah-timed audio player.
+Qaaf is a 240×320 vanilla JavaScript app built around three views: the 604-page Mushaf, a per-surah ayah/translation list, and an ayah-timed audio player.
 
 <table>
   <tr>
@@ -32,7 +32,7 @@ KaiMushaf is a 240×320 vanilla JavaScript app built around three views: the 604
 
 ## Install
 
-The GitHub release provides an **unsigned** `KaiMushaf.zip`. KaiOS requires the package to be signed before installation; use your own KaiOS 3.1 signing/sideload tooling. No official signed package is published, and the repository's local development signature is not included.
+The GitHub release provides an **unsigned** `Qaaf.zip`. KaiOS requires the package to be signed before installation; use your own KaiOS 3.1 signing/sideload tooling. No official signed package is published, and the repository's local development signature is not included.
 
 This project is not affiliated with KaiOS Technologies, Quran.com, or any reciter or translation publisher.
 
@@ -60,8 +60,8 @@ This project is not affiliated with KaiOS Technologies, Quran.com, or any recite
 The app is static HTML/CSS/JS. The UI kit is a git submodule, so clone with:
 
 ```sh
-git clone --recurse-submodules https://github.com/pdyq/KaiMushaf.git
-cd KaiMushaf
+git clone --recurse-submodules https://github.com/pdyq/Qaaf.git
+cd Qaaf
 python3 -m http.server 8000
 ```
 

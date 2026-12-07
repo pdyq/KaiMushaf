@@ -1,6 +1,6 @@
 {
-  "name": "KaiMushaf",
-  "short_name": "KaiMushaf",
+  "name": "Qaaf",
+  "short_name": "Qaaf",
   "description": "Mushaf-first Quran reader for KaiOS 3.1",
   "start_url": "/index.html",
   "display": "fullscreen",
@@ -20,20 +20,20 @@
     }
   ],
   "b2g_features": {
-    "origin": "kaimushaf",
+    "origin": "qaaf",
     "version": "1.0.2",
     "developer": {
-      "name": "KaiMushaf",
-      "url": "https://github.com/pdyq/KaiMushaf"
+      "name": "Qaaf",
+      "url": "https://github.com/pdyq/Qaaf"
     },
     "default_locale": "en",
     "locales": {
       "en": {
-        "name": "KaiMushaf",
+        "name": "Qaaf",
         "description": "Mushaf-first Quran reader for KaiOS 3.1"
       },
       "ar": {
-        "name": "KaiMushaf",
+        "name": "Qaaf",
         "description": "قارئ القرآن الكريم برواية حفص عن عاصم"
       }
     }
