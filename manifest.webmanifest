@@ -5,8 +5,8 @@
   "start_url": "/index.html",
   "display": "fullscreen",
   "orientation": "portrait",
-  "theme_color": "#fbf9f4",
-  "background_color": "#fbf9f4",
+  "theme_color": "#5814c4",
+  "background_color": "#5814c4",
   "icons": [
     {
       "src": "/icons/icon-56.png",
@@ -21,7 +21,7 @@
   ],
   "b2g_features": {
     "origin": "kaimushaf",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "developer": {
       "name": "KaiMushaf",
       "url": "https://github.com/pdyq/KaiMushaf"
